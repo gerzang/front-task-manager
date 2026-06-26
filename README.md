@@ -84,6 +84,34 @@ Este comando optimizará y compilará todo el código en la carpeta `/dist`, lis
 
 ---
 
+## 🧪 Pruebas Unitarias
+
+El entorno está configurado con **Vitest**, **jsdom** y **React Testing Library** para realizar pruebas unitarias robustas que emulan un navegador en Node.js.
+
+### Cómo ejecutar las pruebas
+
+Para ejecutar el conjunto de pruebas en modo de ejecución única (ideal para integración continua o validación rápida):
+
+```bash
+npm run test
+```
+
+Si deseas ejecutar las pruebas en modo de observación continua (watch mode) mientras desarrollas y modificas el código:
+
+```bash
+npx vitest
+```
+
+### ¿Qué validan las pruebas?
+
+El archivo de pruebas principal `src/App.test.jsx` realiza las siguientes comprobaciones unitarias:
+1. **Renderizado del Título**: Comprueba que el título principal de la aplicación (`Gestor de Tareas`) se dibuja correctamente en pantalla dentro del encabezado principal.
+2. **Presencia de Controles de Entrada**: Valida que la caja de texto (input para escribir la tarea) y el botón de acción `Añadir` están visibles y disponibles en el DOM.
+
+*Nota: Durante los tests, las peticiones HTTP externas al backend están mockeadas para asegurar velocidad y consistencia, de forma que no requieren que el backend REST local esté activo para ejecutarse.*
+
+---
+
 ## 📂 Estructura Principal del Proyecto
 
 ```text
@@ -91,10 +119,12 @@ front-task-manager/
 ├── index.html          # Punto de entrada HTML y carga de fuentes.
 ├── tailwind.config.js  # Configuración de Tailwind CSS.
 ├── postcss.config.js   # Configuración de PostCSS.
-├── vite.config.js      # Configuración del empaquetador Vite (Puerto 3000).
+├── vite.config.js      # Configuración de Vite y entorno de pruebas (Vitest/jsdom).
 ├── package.json        # Dependencias y scripts del proyecto.
 └── src/
     ├── main.jsx        # Punto de entrada de renderizado de React.
     ├── index.css       # Hoja de estilos global, directivas Tailwind y animaciones.
-    └── App.jsx         # Componente principal con lógica de estado, fetch y UI.
+    ├── App.jsx         # Componente principal con lógica de estado, fetch y UI.
+    ├── App.test.jsx    # Pruebas unitarias para validar elementos críticos.
+    └── setupTests.js   # Configuración global e importación de matchers para tests.
 ```
